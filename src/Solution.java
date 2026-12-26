@@ -1,44 +1,46 @@
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.List;
+
 class Solution {
     static void main(String[] args) {
-        int[][] arr = {
-                {1, 1, 0},
-                {1, 0, 0},
-                {0, 1, 1}
-        };
-
-        flipAndInvertImage(arr);
+        int[][] nums = {
+                {1,2,3},
+                {4,5,6},{7,8,9}};
+        rotate(nums);
     }
-    public static int[][] flipAndInvertImage(int[][] image) {
+    public static void rotate(int[][] matrix) {
 
-        for (int i = 0; i < image.length; i++){
-            swap (image[i]);
-            xor (image[i]);
+        for (int row = 0; row < matrix.length; row++){
+            swap(matrix[row], 0, matrix[row].length - 1);
         }
 
-        return image;
-    }
+        for (int row = 0; row < matrix.length; row++) {
 
-    private static void swap (int[] row){
+            for (int col = row + 1; col < matrix.length; col++) {
 
-        int left = 0;
-        int right = row.length - 1;
+                int temp = matrix[row][col];
 
-        while (left < right){
+                matrix[row][col] = matrix[col][row];
 
-            int temp = row[left];
-            row[left] = row[right];
-            row[right] = temp;
-
-            left++;
-            right--;
+                matrix[col][row] = temp;
+            }
         }
     }
 
-    private static void xor (int[] row){
+    private static void swap(int[] row, int start, int end){
 
-        for (int i = 0; i < row.length; i++){
-            row[i] = (row[i] ^ 1);
+        while (start < end){
 
+            int temp = row[start];
+            row[start] = row[end];
+            row[end] = temp;
+
+            start++;
+            end--;
         }
     }
+
+
 }
